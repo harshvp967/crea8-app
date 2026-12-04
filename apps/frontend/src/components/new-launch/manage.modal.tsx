@@ -309,6 +309,11 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
   // the channel in view, or the one that was opened
   const channel =
     existingPosts.find((p) => p.integration === current) || existingData;
+  // Every channel already went out. Saving it as a draft would not unpublish
+  // anything, so the composer offers Update and Delete only.
+  const allPublished =
+    !!existingData?.integration &&
+    existingPosts.every((p) => p.posts?.[0]?.state === 'PUBLISHED');
   const publishError = storedPublishError(
     current === 'global'
       ? existingPosts.flatMap((row) => row.posts || [])
@@ -1478,7 +1483,7 @@ export const ManageModal: FC<AddEditModalProps> = (props) => {
             {showDate && (
               <DatePicker onChange={setPickerDate} date={pickerDate} />
             )}
-            {!addEditSets && !saveToDraft && (
+            {!addEditSets && !saveToDraft && !allPublished && (
               <button
                 disabled={
                   selectedIntegrations.length === 0 || loading || locked
