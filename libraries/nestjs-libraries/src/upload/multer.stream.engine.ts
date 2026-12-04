@@ -63,5 +63,8 @@ export function streamUploadOptions() {
   return {
     storage: engine,
     limits: { fileSize: getMaxSize('video/mp4') + 1 },
+    // Browsers send the file name as UTF-8. Multer's default (latin1) turned
+    // a macOS screenshot name such as "3.08.35\u202fPM.png" into "3.08.35â€¯PM.png".
+    defParamCharset: 'utf8',
   };
 }
