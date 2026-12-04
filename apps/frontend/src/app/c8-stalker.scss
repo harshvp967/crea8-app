@@ -1439,6 +1439,7 @@ body:has(.stalker-screen) .stk-dialog-foot {
 
 .stalker-screen .stk-al-digest {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 12px;
   padding: 16px;
@@ -1448,8 +1449,13 @@ body:has(.stalker-screen) .stk-dialog-foot {
   color: var(--c8-ink);
 }
 
+/* Phone: the button takes its own row under the text and the switch, so
+   the digest hour and timezone can still be changed at 390px. */
 .stalker-screen .stk-al-config {
-  display: none;
+  display: inline-flex;
+  order: 1;
+  flex: 1 0 100%;
+  justify-content: center;
   white-space: nowrap;
 }
 
@@ -1847,8 +1853,13 @@ body:has(.stalker-screen) .stk-dialog-foot {
     min-height: 228px;
   }
 
+  .stalker-screen .stk-al-digest {
+    flex-wrap: nowrap;
+  }
+
   .stalker-screen .stk-al-config {
-    display: inline-flex;
+    order: 0;
+    flex: none;
   }
 
   .stalker-screen .stk-al-board {
