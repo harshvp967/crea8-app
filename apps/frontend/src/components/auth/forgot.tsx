@@ -48,7 +48,7 @@ export function Forgot() {
             <>
           <div>
             <h1 className="text-[26px] font-[600] tracking-[-0.02em] text-start mb-4">
-              {t('forgot_password_1', 'Forgot Password')}
+              {t('forgot_password_1', 'Forgot password')}
             </h1>
           </div>
               <div className="space-y-4 text-textColor">
@@ -57,17 +57,14 @@ export function Forgot() {
                   translationKey="label_email"
                   {...form.register('email')}
                   type="email"
-                  placeholder={t('email_address', 'Email Address')}
+                  placeholder={t('email_placeholder', 'you@example.com')}
                   className="cc-input"
                 />
               </div>
               <div className="text-center mt-6">
                 <div className="w-full flex">
                   <Button type="submit" className="auth-submit flex-1 !h-[50px] !rounded-[18px]" loading={loading}>
-                    {t(
-                      'send_password_reset_email',
-                      'Send Password Reset Email'
-                    )}
+                    {t('send_password_reset_email', 'Send password reset email')}
                   </Button>
                 </div>
                 <p className="mt-4 text-sm">
@@ -80,7 +77,7 @@ export function Forgot() {
           ) : (
             <div className="auth-status is-mail">
               <h1 className="text-[26px] font-[600] tracking-[-0.02em]">
-                {t('forgot_password_1', 'Forgot Password')}
+                {t('forgot_password_1', 'Forgot password')}
               </h1>
               <p>
                 {t(

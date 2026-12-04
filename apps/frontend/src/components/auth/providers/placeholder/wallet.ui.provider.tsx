@@ -5,6 +5,8 @@ export const WalletUiProvider: FC = () => {
   const t = useT();
   return (
     <div
+      role="button"
+      tabIndex={0}
       className="cursor-pointer bg-white border border-newBorder flex-1 h-[50px] rounded-[18px] flex justify-center items-center text-[#0E0E0E] gap-[5px]"
     >
       <svg
@@ -23,7 +25,8 @@ export const WalletUiProvider: FC = () => {
           fill="#0E0E0E"
         />
       </svg>
-      <div className="block xs:hidden">Wallet</div>
+      {/* A wallet glyph alone did not say what it signs in with, so the label stays on phone. */}
+      <div>{t('crypto_wallet', 'Crypto wallet')}</div>
     </div>
   );
 };

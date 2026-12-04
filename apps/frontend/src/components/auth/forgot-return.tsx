@@ -61,7 +61,7 @@ export function ForgotReturn({ token }: { token: string }) {
           <>
             <div>
               <h1 className="text-[26px] font-[600] tracking-[-0.02em] text-start mb-4">
-                {t('forgot_password_1', 'Forgot Password')}
+                {t('forgot_password_1', 'Forgot password')}
               </h1>
             </div>
             <div className="space-y-4 text-textColor">
@@ -78,14 +78,14 @@ export function ForgotReturn({ token }: { token: string }) {
                 translationKey="label_repeat_password"
                 {...form.register('repeatPassword')}
                 type="password"
-                placeholder={t('label_repeat_password', 'Repeat Password')}
+                placeholder={t('label_repeat_password', 'Repeat password')}
                 className="cc-input"
               />
             </div>
             <div className="text-center mt-6">
               <div className="w-full flex">
                 <Button type="submit" className="auth-submit flex-1 !h-[50px] !rounded-[18px]" loading={loading}>
-                  {t('change_password', 'Change Password')}
+                  {t('change_password', 'Change password')}
                 </Button>
               </div>
               <p className="mt-4 text-sm">
@@ -98,7 +98,7 @@ export function ForgotReturn({ token }: { token: string }) {
         ) : expired ? (
           <div className="auth-status is-bad">
             <h1 className="text-[26px] font-[600] tracking-[-0.02em]">
-              {t('forgot_password_1', 'Forgot Password')}
+              {t('forgot_password_1', 'Forgot password')}
             </h1>
             <p>{expired}</p>
             <p className="mt-4 text-sm">
@@ -110,7 +110,7 @@ export function ForgotReturn({ token }: { token: string }) {
         ) : (
           <div className="auth-status is-ok">
             <h1 className="text-[26px] font-[600] tracking-[-0.02em]">
-              {t('forgot_password_1', 'Forgot Password')}
+              {t('forgot_password_1', 'Forgot password')}
             </h1>
             <p>
               {t(

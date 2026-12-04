@@ -198,11 +198,11 @@ export function RegisterAfter({
         <div className="flex flex-col flex-1">
           <div>
             <h1 className="text-[26px] font-[600] tracking-[-0.02em] text-start">
-              {t('sign_up', 'Sign Up')}
+              {t('sign_up', 'Sign up')}
             </h1>
           </div>
           <div className="auth-kicker text-[14px] mt-[20px] mb-[12px]">
-            {t('continue_with', 'Continue With')}
+            {t('continue_with', 'Continue with')}
           </div>
           <div className="flex flex-col">
             {!isAfterProvider &&
@@ -239,7 +239,7 @@ export function RegisterAfter({
                       translationKey="label_email"
                       {...form.register('email')}
                       type="email"
-                      placeholder={t('email_address', 'Email Address')}
+                      placeholder={t('email_placeholder', 'you@example.com')}
                       className="cc-input"
                     />
                     <Input
@@ -270,7 +270,7 @@ export function RegisterAfter({
                     className="auth-submit flex-1 !rounded-[18px] !h-[50px]"
                     loading={loading}
                   >
-                    {t('create_account', 'Create Account')}
+                    {t('create_account', 'Create account')}
                   </Button>
                 </div>
                 <p className="mt-[12px] text-[14px]">
