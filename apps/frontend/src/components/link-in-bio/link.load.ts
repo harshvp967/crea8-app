@@ -82,13 +82,11 @@ export function publicShareMetadata(page: PublicLink): Metadata {
   const title = page.seoTitle || page.name || page.slug;
   const description = page.seoDescription || page.bio || '';
   const image = publicAsset(normalizeDesign(page.design).ogImage);
-  const hidden = !page.isPublic || page.sensitive;
-  if ((process.env.SITE_STEALTH ?? 'true').trim().toLowerCase() !== 'false') {
-    return {
-      title: { absolute: 'crea8.one' },
-      robots: { index: false, follow: false },
-    };
-  }
+  // SITE_STEALTH keeps search engines out, but the title, description and
+  // share image are the customer's own Search and sharing settings. Chat
+  // apps and social networks read them for the link preview card.
+  const stealth = (process.env.SITE_STEALTH ?? 'true').trim().toLowerCase() !== 'false';
+  const hidden = stealth || !page.isPublic || page.sensitive;
   return {
     title,
     description,
