@@ -308,14 +308,15 @@ export function InvoiceList({
             {sortedInvoices(invoices).map((invoice) => (
               <li key={invoice.id}>
                 <span>{invoiceDate(invoice.createdAt)}</span>
-                <span>{invoiceDescription(invoice.status)}</span>
                 <span className="settings-pill">{invoiceStatus(invoice.status)}</span>
                 <strong>{invoiceAmount(invoice.amount, invoice.currency)}</strong>
                 {invoice.url ? (
                   <a className="settings-pill billing-invoice" href={invoice.url} target="_blank" rel="noreferrer">
                     PDF
                   </a>
-                ) : null}
+                ) : (
+                  <span aria-hidden />
+                )}
               </li>
             ))}
           </ul>
@@ -333,7 +334,6 @@ export function InvoiceList({
           {sortedInvoices(invoices).map((invoice) => (
             <li key={invoice.id} className="flex flex-wrap items-center gap-[8px]">
               <span>{invoiceDate(invoice.createdAt)}</span>
-              <span>{invoiceDescription(invoice.status)}</span>
               <span className="settings-pill">{invoiceStatus(invoice.status)}</span>
               <strong>{invoiceAmount(invoice.amount, invoice.currency)}</strong>
               {invoice.url ? (
@@ -425,13 +425,25 @@ export function UpgradeModal({
 const sortedInvoices = (invoices: BillingOverview['invoices']) =>
   [...invoices].sort((left, right) => Date.parse(right.createdAt) - Date.parse(left.createdAt));
 
-const invoiceStatus = (status: string) => status.replace(/_/g, ' ');
+// Payment providers send lowercase states such as succeeded or
+// requires_payment_method. Show one short, capitalised word or phrase.
+const INVOICE_STATUS: Record<string, string> = {
+  succeeded: 'Paid',
+  paid: 'Paid',
+  processing: 'Processing',
+  failed: 'Failed',
+  refunded: 'Refunded',
+  partially_refunded: 'Partly refunded',
+  canceled: 'Canceled',
+  cancelled: 'Canceled',
+  requires_payment_method: 'Payment needed',
+};
 
-const invoiceDescription = (status: string) => {
+const invoiceStatus = (status: string) => {
   const normalized = status.trim().toLowerCase();
-  if (normalized === 'succeeded' || normalized === 'paid') return 'Paid invoice';
-  if (normalized === 'processing') return 'Payment processing';
-  return 'Invoice';
+  if (INVOICE_STATUS[normalized]) return INVOICE_STATUS[normalized];
+  const words = normalized.replace(/_/g, ' ');
+  return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
 const invoiceDate = (value: string) => {
@@ -480,7 +492,13 @@ function usageLine(
   used: number,
   limit: number | null
 ) {
-  if (limit == null || (key === 'posts' && limit > 10000)) {
+  // Posts above 10,000 a month and 10,000 webhook endpoints are the
+  // "no real limit" values in the plan table.
+  if (
+    limit == null ||
+    (key === 'posts' && limit > 10000) ||
+    (key === 'webhooks' && limit >= 10000)
+  ) {
     return { text: 'Unlimited', hit: false };
   }
   return {
@@ -684,7 +702,7 @@ export function AccountCreditsCard({ overview }: { overview: BillingOverview }) 
       <p className="account-bill-price">
         {total.toLocaleString('en-US')}
         <span>
-          {used.toLocaleString('en-US')}/{capacity.toLocaleString('en-US')}
+          left of {capacity.toLocaleString('en-US')} · {used.toLocaleString('en-US')} used
         </span>
         {packRemaining > 0 ? (
           <span>includes {packRemaining.toLocaleString('en-US')} credits from pack</span>

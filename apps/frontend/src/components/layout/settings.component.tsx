@@ -114,7 +114,7 @@ export const SettingsPopup: FC<{
   const list = useMemo(() => {
     const arr = [];
     if (user?.tier?.autoPost) {
-      arr.push({ tab: 'autopost', label: t('auto_post', 'Auto Post') });
+      arr.push({ tab: 'autopost', label: t('auto_post', 'Auto post') });
     }
     if (user?.tier.current !== 'FREE') {
       arr.push({ tab: 'sets', label: t('sets', 'Sets') });
@@ -152,21 +152,21 @@ export const SettingsPopup: FC<{
   return (
     <div className="settings-screen c8-sched-shell c8-sched-frame">
       <aside className="settings-nav">
-        <h2>{t('settings', 'Settings')}</h2>
+        <h2>{t('post_settings', 'Post settings')}</h2>
         <div className="settings-tabs">
           {list.map(({ tab: tabKey, label }) => sectionButton(tabKey, label))}
         </div>
       </aside>
       <div className="settings-main">
         <SchedulePageHead
-          title={t('settings', 'Settings')}
+          title={t('post_settings', 'Post settings')}
           subtitle={list.find((item) => item.tab === activeTab)?.label}
         />
         {list.length > 0 && (
           <SegmentedControl
             variant="pill"
             className="settings-settabs"
-            aria-label={t('settings', 'Settings')}
+            aria-label={t('post_settings', 'Post settings')}
             value={activeTab}
             onValueChange={setTab}
             options={list.map(({ tab: tabKey, label }) => ({

@@ -85,7 +85,7 @@ const DeleteAccountComponent: FC<{ isLink?: boolean }> = ({ isLink }) => {
           onClick={deleteAccount}
         >
           <TrashIcon size={16} />
-          <div>{t('delete_account', 'Delete Account')}</div>
+          <div>{t('delete_account', 'Delete account')}</div>
         </div>
       </>
     );
@@ -96,7 +96,7 @@ const DeleteAccountComponent: FC<{ isLink?: boolean }> = ({ isLink }) => {
       {loadingOverlay}
       <div className="settings-row-copy">
         <div className="settings-row-title">
-          {t('delete_account', 'Delete Account')}
+          {t('delete_account', 'Delete account')}
         </div>
         <div className="settings-row-sub">
           {t(
@@ -111,7 +111,7 @@ const DeleteAccountComponent: FC<{ isLink?: boolean }> = ({ isLink }) => {
         loading={loading}
         onClick={deleteAccount}
       >
-        {t('delete_account', 'Delete Account')}
+        {t('delete_account', 'Delete account')}
       </Button>
     </div>
   );

@@ -808,11 +808,11 @@ $c8-body: var(--font-body), Inter, sans-serif;
   flex: none;
   align-self: flex-start;
   padding: 0 22px !important;
-  border: 1.5px solid var(--c8-btn-secondary-stroke) !important;
+  border: 1.5px solid var(--c8-danger) !important;
   border-radius: 999px !important;
   background: var(--c8-btn-secondary) !important;
   background-image: none !important;
-  color: var(--c8-ink) !important;
+  color: var(--c8-danger) !important;
   box-shadow: 0 3px 0 var(--c8-hard) !important;
   font-family: $c8-body !important;
   font-size: 15px !important;
@@ -2184,15 +2184,16 @@ body.dark.c8-schedule .cal-mode.c8-seg > button[aria-checked='true'] {
   height: 4px;
 }
 
+/* Log out is routine, so it is neutral. Delete account carries the red. */
 .account-screen .c8-account-logout-btn .text-red-400 {
   display: inline-flex;
   align-items: center;
   height: 40px;
   padding: 0 16px;
-  border: 1px solid var(--c8-danger);
+  border: 1.5px solid var(--c8-btn-secondary-stroke);
   border-radius: 999px;
   background: transparent;
-  color: var(--c8-danger);
+  color: var(--c8-ink);
   font-size: 14px;
   font-weight: 600;
 }
@@ -2741,8 +2742,10 @@ body.dark.c8-schedule .cal-mode.c8-seg > button[aria-checked='true'] {
   list-style: none;
 }
 
+/* Date | status | amount | PDF, in fixed columns so every row lines up. */
 .account-bill-lines li {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 132px) minmax(0, 96px) 52px;
   align-items: center;
   gap: 12px;
   min-width: 0;
@@ -2754,16 +2757,24 @@ body.dark.c8-schedule .cal-mode.c8-seg > button[aria-checked='true'] {
 }
 
 .account-bill-lines li > span {
-  flex: 1 1 auto;
   min-width: 0;
 }
 
 .account-bill-lines strong {
+  justify-self: end;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .account-bill-lines .settings-pill {
+  justify-self: start;
+  width: auto;
+  max-width: 100%;
   text-decoration: none;
+}
+
+.account-bill-lines .billing-invoice {
+  justify-self: end;
 }
 
 .account-bill-empty {

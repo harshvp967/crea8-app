@@ -108,6 +108,9 @@ const EmailNotificationsComponent = () => {
           <div className="settings-row-title">
             {t('success_emails', 'Success emails')}
           </div>
+          <div className="settings-row-sub">
+            {t('success_emails_sub', 'An email each time a post is published.')}
+          </div>
         </div>
         <Slider
           value={localSettings.sendSuccessEmails ? 'on' : 'off'}
@@ -121,6 +124,9 @@ const EmailNotificationsComponent = () => {
           <div className="settings-row-title">
             {t('failure_emails', 'Failure emails')}
           </div>
+          <div className="settings-row-sub">
+            {t('failure_emails_sub', 'An email when a post fails to publish, with the reason.')}
+          </div>
         </div>
         <Slider
           value={localSettings.sendFailureEmails ? 'on' : 'off'}
@@ -133,6 +139,9 @@ const EmailNotificationsComponent = () => {
         <div className="settings-row-copy">
           <div className="settings-row-title">
             {t('streak_emails', 'Streak reminder emails')}
+          </div>
+          <div className="settings-row-sub">
+            {t('streak_emails_sub', 'An email when a day passes without a new post, so your posting streak does not end unnoticed.')}
           </div>
         </div>
         <Slider
