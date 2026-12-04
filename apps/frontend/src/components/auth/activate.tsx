@@ -99,7 +99,7 @@ export function Activate() {
                 onClick={resetToForm}
                 className="auth-submit flex-1 !rounded-[18px] !h-[50px]"
               >
-                {t('send_again', 'Send Again')}
+                {t('send_again', 'Send again')}
               </Button>
             </div>
           )}
@@ -128,7 +128,7 @@ export function Activate() {
               translationKey="label_email"
               {...form.register('email', { required: true })}
               type="email"
-              placeholder={t('email_address', 'Email Address')}
+              placeholder={t('email_placeholder', 'you@example.com')}
               className="cc-input"
               removeError={!!emailError}
             />
@@ -142,7 +142,7 @@ export function Activate() {
                 >
                   {cooldown > 0
                     ? `${t('resend_available_in', 'You can resend in')} ${cooldown}s`
-                    : t('resend_activation_email', 'Resend Activation Email')}
+                    : t('resend_activation_email', 'Resend activation email')}
                 </Button>
               </div>
               {loginLink}

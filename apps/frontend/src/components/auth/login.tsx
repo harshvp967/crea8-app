@@ -92,11 +92,11 @@ export function Login({ email = '' }: { email?: string }) {
         <div className="flex flex-col flex-1">
           <div>
             <h1 className="text-[26px] font-[600] tracking-[-0.02em] text-start">
-              {t('sign_in', 'Sign In')}
+              {t('sign_in', 'Sign in')}
             </h1>
           </div>
           <div className="auth-kicker text-[14px] mt-[20px] mb-[12px]">
-            {t('continue_with', 'Continue With')}
+            {t('continue_with', 'Continue with')}
           </div>
           <div className="flex flex-col">
             {isGeneral && genericOauth ? (
@@ -131,7 +131,7 @@ export function Login({ email = '' }: { email?: string }) {
                   translationKey="label_email"
                   {...form.register('email')}
                   type="email"
-                  placeholder={t('email_address', 'Email Address')}
+                  placeholder={t('email_placeholder', 'you@example.com')}
                   className="cc-input"
                   removeError={!!apiEmailError}
                 />
@@ -157,7 +157,7 @@ export function Login({ email = '' }: { email?: string }) {
                     href="/activate"
                     className="text-amber-400 underline hover:font-bold text-sm"
                   >
-                    {t('resend_activation_email', 'Resend Activation Email')}
+                    {t('resend_activation_email', 'Resend activation email')}
                   </Link>
                 </div>
               )}
@@ -176,7 +176,7 @@ export function Login({ email = '' }: { email?: string }) {
                     className="auth-submit flex-1 !rounded-[18px] !h-[50px]"
                     loading={loading}
                   >
-                    {t('sign_in_1', 'Sign In')}
+                    {t('sign_in_1', 'Sign in')}
                   </Button>
                 </div>
                 <p className="mt-[12px] text-[14px]">
@@ -184,7 +184,7 @@ export function Login({ email = '' }: { email?: string }) {
                     href="/register"
                     className="cursor-pointer text-[color:var(--arc-accent-text)]"
                   >
-                    {t('sign_up', 'Sign Up')}
+                    {t('sign_up', 'Sign up')}
                   </Link>
                 </p>
               </div>
