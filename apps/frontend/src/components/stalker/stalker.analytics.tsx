@@ -50,18 +50,6 @@ type CategoryRow = { name: string; count: number };
 type KeywordCount = { keywordId?: string; phrase: string; count: number };
 type PersonAuthor = { authorName: string; authorHandle?: string; source?: string; count: number };
 
-const RANGES = [
-  { value: '7d', label: '7d' },
-  { value: '30d', label: '30d' },
-  { value: '90d', label: '90d' },
-] as const;
-
-const isoDay = (date: Date) => {
-  const month = `${date.getMonth() + 1}`.padStart(2, '0');
-  const day = `${date.getDate()}`.padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
-};
-
 const rangeKey = (filters: MentionFilters) => {
   if (filters.preset === '7d' || filters.preset === '30d') return filters.preset;
   if (filters.preset === 'custom' && filters.start && filters.end) {
@@ -71,19 +59,6 @@ const rangeKey = (filters: MentionFilters) => {
     if (days >= 88 && days <= 92) return '90d';
   }
   return '';
-};
-
-const applyRange = (filters: MentionFilters, key: string): MentionFilters => {
-  if (key === '90d') {
-    const end = new Date();
-    const start = new Date();
-    start.setDate(start.getDate() - 89);
-    return { ...filters, preset: 'custom', start: isoDay(start), end: isoDay(end) };
-  }
-  if (key === '7d' || key === '30d') {
-    return { ...filters, preset: key, start: '', end: '' };
-  }
-  return filters;
 };
 
 const percent = (count: number, sum: number) => (sum ? Math.round((count / sum) * 100) : 0);
@@ -452,16 +427,6 @@ export const StalkerAnalytics = () => {
               <span aria-hidden>▾</span>
             </button>
           ) : null}
-        </div>
-        <div className="stk-head-actions">
-          <SegmentedControl
-            aria-label="Chart range"
-            className="stk-segments shrink-0"
-            size="sm"
-            value={selected}
-            onValueChange={(value) => setFilters((current) => applyRange(current, value))}
-            options={RANGES.map((item) => ({ value: item.value, label: item.label }))}
-          />
         </div>
       </div>
       {projectsOpen ? (

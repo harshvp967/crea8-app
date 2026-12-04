@@ -147,9 +147,12 @@ export const StalkerCheckNow = ({
             aria-hidden
           />
         ) : iconOnly ? (
-          <HugeIcon name="clock" size={16} />
+          <HugeIcon name="refresh" size={16} />
         ) : null}
-        {iconOnly ? null : showScanning ? 'Checking…' : 'Check now'}
+        {/* The short form still says what it does; a bare clock read as a schedule. */}
+        <span className="stk-check-label">
+          {showScanning ? 'Checking…' : iconOnly ? 'Check' : 'Check now'}
+        </span>
       </button>
       {open ? (
         <>

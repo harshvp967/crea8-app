@@ -98,23 +98,6 @@ $c8-body: var(--font-body), Inter, sans-serif;
   gap: 8px !important;
 }
 
-.stalker-screen .stk-save-btn {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--c8-ink) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
-}
-
-.stalker-screen .stk-save-btn svg {
-  display: none;
-}
-
 .stalker-screen .stk-save-btn .stk-save-label {
   white-space: nowrap;
 }
@@ -239,8 +222,7 @@ $c8-body: var(--font-body), Inter, sans-serif;
     transform: translateY(-2px);
   }
 
-  .stalker-screen .stk-btn-ghost:hover,
-  .stalker-screen .stk-save-btn:hover {
+  .stalker-screen .stk-btn-ghost:hover {
     background: transparent !important;
     color: var(--c8-ink) !important;
   }
@@ -260,19 +242,6 @@ $c8-body: var(--font-body), Inter, sans-serif;
 .stalker-screen .stk-btn:disabled {
   cursor: default;
   transform: none;
-}
-
-.stalker-screen .stk-save-btn.stk-btn-secondary {
-  height: auto !important;
-  min-height: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--c8-ink) !important;
-  font-size: 14px !important;
-  font-weight: 600 !important;
 }
 
 .stalker-screen button:focus {
@@ -1330,13 +1299,6 @@ body:has(.stalker-screen) .stk-dialog-foot {
   white-space: nowrap;
 }
 
-.stalker-screen .stk-kw-check {
-  width: 46px !important;
-  min-width: 46px !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
 .stalker-screen .stk-kw-empty,
 .stalker-screen .stk-al-empty,
 .stalker-screen .stk-an-error {
@@ -1921,6 +1883,8 @@ body:has(.stalker-screen) .stk-dialog-foot {
     padding-right: 0 !important;
   }
 
+  /* Phone keeps the square button; the label stays for screen readers. */
+  .stalker-screen .stk-kw-check .stk-check-label,
   .stalker-screen .stk-kw-groups-label {
     position: absolute;
     width: 1px;

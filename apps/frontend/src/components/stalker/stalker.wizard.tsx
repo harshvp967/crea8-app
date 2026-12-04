@@ -441,7 +441,7 @@ export const StalkerWizard = () => {
               step === 0 ? setShowWizard(false) : setStep((value) => Math.max(0, value - 1))
             }
           >
-            {step === 0 ? 'Close' : 'Back'}
+            {step === 0 ? 'Cancel' : 'Back'}
           </button>
           {step < 2 ? (
             <button

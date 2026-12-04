@@ -195,8 +195,7 @@ const statusText = (status: string) =>
           ? 'Irrelevant'
           : '';
 
-/** Short label for the save-view hint. Uses the filters the user actually set. */
-export const describeFilters = (filters: MentionFilters, keywords: { id: string; phrase: string }[] = []) => {
+const filterParts = (filters: MentionFilters, keywords: { id: string; phrase: string }[] = []) => {
   const parts: string[] = [];
   const preset = PRESETS.find((item) => item[0] === filters.preset);
   if (preset) parts.push(preset[1]);
@@ -212,6 +211,15 @@ export const describeFilters = (filters: MentionFilters, keywords: { id: string;
   if (filters.categoryId) parts.push(filters.categoryId === 'none' ? 'Uncategorized' : 'category');
   if (filters.from) parts.push(filters.from);
   if (Object.values(filters.engagement).some((value) => Number(value) > 0)) parts.push('engagement');
+  return parts;
+};
+
+/** True when the user set at least one filter. Saving a view of nothing is not offered. */
+export const hasActiveFilters = (filters: MentionFilters) => filterParts(filters).length > 0;
+
+/** Short label for the save-view hint. Uses the filters the user actually set. */
+export const describeFilters = (filters: MentionFilters, keywords: { id: string; phrase: string }[] = []) => {
+  const parts = filterParts(filters, keywords);
   if (!parts.length) return 'Saves the current filters';
   return `Saves ${parts.join(' + ')}`;
 };
