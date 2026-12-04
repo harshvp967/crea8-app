@@ -21,8 +21,11 @@ function showsAiImages(plan: PlanConfig) {
   return (plan as { imageGenerator?: boolean }).imageGenerator === true;
 }
 
-function cardLines(plan: PlanConfig) {
-  const lines = planFeatureLines(plan);
+function planLines(plan: PlanConfig) {
+  // 10,000 webhooks is the plan table's "no real limit" value.
+  const lines = planFeatureLines(plan).map((line) =>
+    line === '10,000 webhooks' ? 'Unlimited webhooks' : line
+  );
   if (!showsAiImages(plan)) {
     return lines;
   }
@@ -30,6 +33,20 @@ function cardLines(plan: PlanConfig) {
   const afterAiPost = next.indexOf('AI post');
   next.splice(afterAiPost === -1 ? next.length : afterAiPost + 1, 0, 'AI images');
   return next;
+}
+
+// The first plan lists everything. Each later plan lists only what it adds
+// or raises over the plan before it, under "Everything in X, plus:".
+export function cardLines(plan: PlanConfig, previous?: PlanConfig) {
+  const lines = planLines(plan);
+  if (!previous) {
+    return { lead: '', lines };
+  }
+  const before = new Set(planLines(previous));
+  return {
+    lead: `Everything in ${previous.displayName}, plus:`,
+    lines: lines.filter((line) => !before.has(line)),
+  };
 }
 
 export function PricingSection({
@@ -69,8 +86,9 @@ export function PricingSection({
         ]}
       />
       <div className="grid w-full grid-cols-1 items-stretch gap-[12px] c8-tablet:grid-cols-2 c8-desktop:grid-cols-4">
-        {PAID_TIERS.map((tier) => {
+        {PAID_TIERS.map((tier, index) => {
           const plan = PLANS[tier];
+          const card = cardLines(plan, index > 0 ? PLANS[PAID_TIERS[index - 1]] : undefined);
           const price = period === 'YEARLY' ? plan.yearPriceUsd : plan.monthPriceUsd;
           const recommended = tier === 'PRO';
           const isCurrent = isExactCurrentPlan({
@@ -107,8 +125,9 @@ export function PricingSection({
                       ? `Start ${trialDays}-day trial`
                       : `Choose ${plan.displayName}`}
               </button>
+              {card.lead ? <p className="m-0 text-[14px] font-[600]">{card.lead}</p> : null}
               <ul className="m-0 flex list-none flex-col gap-[8px] p-0">
-                {cardLines(plan).map((line) => (
+                {card.lines.map((line) => (
                   <li key={line} className="flex items-start gap-[8px] text-[14px]">
                     <HugeIcon name="check" size={16} className="shrink-0" />
                     <span>{line}</span>

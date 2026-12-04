@@ -1241,6 +1241,25 @@ body :focus-visible {
   overflow-wrap: anywhere;
 }
 
+.join-actions {
+  margin-top: 12px;
+}
+
+.join-actions a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--c8-hard);
+  border-radius: 999px;
+  background: var(--c8-cyan);
+  color: var(--c8-on-cyan);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 3px 0 var(--c8-hard);
+}
+
 .dash-mswitch.is-open {
   z-index: 80;
 }
