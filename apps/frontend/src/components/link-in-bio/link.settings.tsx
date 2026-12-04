@@ -93,7 +93,7 @@ export const LinkSettingsScreen = () => {
     let ignore = false;
     const timer = setTimeout(async () => {
       if (!slug || slug === data.slug) {
-        setSlugState(slug ? { ok: true, message: 'Available' } : null);
+        setSlugState(slug ? { ok: true, message: 'Current' } : null);
         return;
       }
       const response = await fetch(`/link-in-bio/slug?slug=${encodeURIComponent(slug)}`);
@@ -408,7 +408,7 @@ export const LinkSettingsScreen = () => {
             <LinkField label="Share image">
               <input
                 value={ogImage}
-                placeholder="https://cdn.example.com/share.png"
+                placeholder="Paste an image URL. 1200 × 630 works best."
                 onChange={(event) => setOgImage(event.target.value)}
               />
             </LinkField>
