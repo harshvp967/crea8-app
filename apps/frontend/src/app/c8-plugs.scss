@@ -303,6 +303,11 @@ $c8-body: var(--font-body), Inter, sans-serif;
   max-width: none;
 }
 
+/* A saved plug that is switched off keeps its settings, shown muted. */
+.plugs-screen .plugs-card:not(.is-on) .plugs-value div {
+  color: var(--c8-muted);
+}
+
 .plugs-screen .plugs-value span {
   color: var(--c8-muted);
   font-size: 12px;

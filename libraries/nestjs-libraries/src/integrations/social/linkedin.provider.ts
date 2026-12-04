@@ -1176,7 +1176,7 @@ export class LinkedinProvider extends SocialAbstract implements SocialProvider {
 
   @PostPlug({
     identifier: 'linkedin-repost-post-users',
-    title: 'Add Re-posters',
+    title: 'Add reposters',
     description: 'Add accounts to repost your post',
     pickIntegration: ['linkedin', 'linkedin-page'],
     fields: [],
