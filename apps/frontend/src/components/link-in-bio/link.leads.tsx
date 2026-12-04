@@ -143,8 +143,8 @@ export const LinkLeadsScreen = () => {
             <span className="lib-sticker">Link-in-Bio</span>
             <span className="lib-pill lib-pill-live">
               {counts
-                ? `${counts.all.toLocaleString('en-US')} ${counts.all === 1 ? 'subscriber' : 'subscribers'}`
-                : 'Subscribers'}
+                ? `${counts.all.toLocaleString('en-US')} ${counts.all === 1 ? 'lead' : 'leads'}`
+                : 'Leads'}
             </span>
           </div>
           <h1 className={stkTitle}>Leads</h1>

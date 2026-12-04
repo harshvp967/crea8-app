@@ -473,7 +473,12 @@ export const LinkAppearanceScreen = () => {
               <span className="text-[12px] font-[400] text-textItemBlur">{draft.name.length}/30</span>
             </LinkField>
             <LinkField label="Bio">
-              <input value={draft.bio} maxLength={160} onChange={(event) => setDraft({ ...draft, bio: event.target.value })} />
+              <textarea
+                rows={3}
+                value={draft.bio}
+                maxLength={160}
+                onChange={(event) => setDraft({ ...draft, bio: event.target.value.replace(/\s*\n\s*/g, ' ') })}
+              />
               <span className="text-[12px] font-[400] text-textItemBlur">{draft.bio.length}/160</span>
             </LinkField>
           </div>
@@ -568,7 +573,7 @@ export const LinkAppearanceScreen = () => {
                 <LinkField label="Background video">
                   <input
                     value={design.mediaUrl}
-                    placeholder="https://cdn.example.com/background.mp4"
+                    placeholder="Paste a video URL (.mp4)"
                     onChange={(event) => setDesign({ mediaUrl: event.target.value })}
                   />
                 </LinkField>
@@ -580,7 +585,7 @@ export const LinkAppearanceScreen = () => {
                 <ColorField label="To" value={design.gradientTo || '#071418'} onChange={(gradientTo) => setDesign({ gradientTo })} />
               </div>
             ) : null}
-            <p className="lib-section-label">Colour</p>
+            <p className="lib-section-label">Color</p>
             <div className="lib-round-row">
               {colours.map((colour) => (
                 <button
@@ -672,7 +677,7 @@ export const LinkAppearanceScreen = () => {
               options={LINK_SHADOWS.map((item) => ({ value: item, label: labelOf(item) }))}
             />
         </AccItem>
-        <AccItem title="Text & colours" summary={draft.font} open={section === 'text'} onToggle={() => toggleSection('text')}>
+        <AccItem title="Text & colors" summary={draft.font} open={section === 'text'} onToggle={() => toggleSection('text')}>
           <div className="grid grid-cols-1 gap-[12px] md:grid-cols-2">
             <LinkField label="Page font">
               <select value={draft.font} onChange={(event) => setDraft({ ...draft, font: event.target.value })}>
@@ -705,7 +710,7 @@ export const LinkAppearanceScreen = () => {
             className="lib-reset-colours"
             onClick={() => setDraft({ ...draft, backgroundColor: '', design: { ...design, colors: { ...emptyColors } } })}
           >
-            Reset to theme colours
+            Reset to theme colors
           </button>
         </AccItem>
         <AccItem title="Socials" summary={socialSummary} open={section === 'socials'} onToggle={() => toggleSection('socials')}>

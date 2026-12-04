@@ -148,7 +148,8 @@ const blockNote = (block: LinkBlock) => {
 };
 
 const rowMeta = (block: LinkBlock) => {
-  const clicks = `${block.clicks.toLocaleString('en-US')} clicks`;
+  // All-time count. Analytics shows clicks for the selected period.
+  const clicks = `${block.clicks.toLocaleString('en-US')} ${block.clicks === 1 ? 'click' : 'clicks'} all time`;
   if (block.type === 'FEATURED_POST') {
     return `From Schedule · ${clicks}`;
   }
@@ -978,14 +979,19 @@ export const LinkEditorScreen = () => {
                   </button>
                   {(
                     [
-                      ['X', shareMenu(data.publicUrl, data.name || data.slug).links.x],
-                      ['WhatsApp', shareMenu(data.publicUrl, data.name || data.slug).links.whatsapp],
-                      ['Facebook', shareMenu(data.publicUrl, data.name || data.slug).links.facebook],
-                      ['LinkedIn', shareMenu(data.publicUrl, data.name || data.slug).links.linkedin],
-                      ['Email', shareMenu(data.publicUrl, data.name || data.slug).links.email],
+                      ['X', shareMenu(data.publicUrl, data.name || data.slug).links.x, '/icons/platforms/x.png'],
+                      ['WhatsApp', shareMenu(data.publicUrl, data.name || data.slug).links.whatsapp, 'message'],
+                      ['Facebook', shareMenu(data.publicUrl, data.name || data.slug).links.facebook, '/icons/platforms/facebook.png'],
+                      ['LinkedIn', shareMenu(data.publicUrl, data.name || data.slug).links.linkedin, '/icons/platforms/linkedin.png'],
+                      ['Email', shareMenu(data.publicUrl, data.name || data.slug).links.email, 'mail'],
                     ] as const
-                  ).map(([label, href]) => (
+                  ).map(([label, href, icon]) => (
                     <a key={label} href={href} target="_blank" rel="noopener noreferrer">
+                      {icon.startsWith('/') ? (
+                        <img className="lib-share-icon" src={icon} alt="" aria-hidden />
+                      ) : (
+                        <HugeIcon name={icon as 'mail' | 'message'} size={16} />
+                      )}
                       {label}
                     </a>
                   ))}
@@ -1004,6 +1010,7 @@ export const LinkEditorScreen = () => {
                       window.open(menu.links.x, '_blank', 'noopener');
                     }}
                   >
+                    <HugeIcon name="share" size={16} />
                     More…
                   </button>
                 </div>

@@ -276,6 +276,13 @@ $c8-body: var(--font-body), Inter, sans-serif;
   font-weight: 600;
 }
 
+.link-screen .lib-share-menu .lib-share-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 4px;
+}
+
 .link-screen .lib-share-qr img {
   width: 72px;
   height: 72px;
@@ -290,9 +297,19 @@ $c8-body: var(--font-body), Inter, sans-serif;
     right: 0;
     bottom: 0;
     left: 0;
+    z-index: 81;
     width: 100%;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
     border-radius: 28px 28px 0 0;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  /* The bottom tab bar sits at z-index 70. The sheet and its backdrop go
+     above it so QR code and More… are not hidden behind it. */
+  .link-screen .lib-share-backdrop {
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -3850,5 +3867,22 @@ body:has(.link-screen) .lib-modal:has(.lib-block-sheet) .lib-dialog {
   .link-screen .lib-leads-table-wrap .lib-table-wrap {
     max-width: 100%;
     overflow-x: auto;
+  }
+}
+
+/* ---------- Leads below 1024 ----------
+   Eight columns do not fit a 640-1023 content area, and the Delete column
+   ended up behind a horizontal scroll. Cards carry the same data and the
+   delete button. From 1024 the table fits. The extra .lib-leads keeps this
+   above the 640-1199 table rule in c8-page.scss, which loads later. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .link-screen .lib-leads .lib-leads-table-wrap {
+    display: none;
+  }
+
+  .link-screen .lib-leads .lib-leads-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
   }
 }
