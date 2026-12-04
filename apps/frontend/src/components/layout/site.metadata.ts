@@ -49,9 +49,12 @@ function socialMetadata(): Pick<Metadata, 'openGraph' | 'twitter' | 'metadataBas
 }
 
 export function appPageMetadata(): Metadata {
+  // App pages sit behind login and are noindex either way. Stealth still
+  // drops the description and share card, but the tab keeps the page name
+  // so a signed-in user can tell their tabs apart.
   if (siteStealth()) {
     return {
-      title: { default: SITE_NAME, template: SITE_NAME },
+      title: { default: SITE_NAME, template: `%s · ${SITE_NAME}` },
       robots: { index: false, follow: false },
     };
   }
