@@ -793,19 +793,3 @@
     justify-content: center;
   }
 }
-
-/* ---------- Leads below 1024 ----------
-   Eight columns do not fit a 640-1023 content area, and the Delete column
-   ended up behind a horizontal scroll. Cards carry the same data and the
-   delete button. From 1024 the table fits. */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .link-screen .lib-leads-table-wrap {
-    display: none;
-  }
-
-  .link-screen .lib-leads-cards {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-}
