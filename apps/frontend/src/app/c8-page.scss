@@ -709,11 +709,6 @@
 }
 
 @media (min-width: 640px) and (max-width: 1199px) {
-  body.c8-schedule .channel-rail.sidebar:not(.is-open) {
-    display: none !important;
-    width: 0 !important;
-  }
-
   body.c8-schedule .channel-rail.sidebar.is-open {
     width: min(240px, 40vw) !important;
   }
@@ -791,5 +786,39 @@
   .account-screen .settings-group .settings-nav-foot {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ---------- Tablet calendar grid (640-1199) ----------
+   Older rules in c8-calendar.scss still show the channels rail on tablet,
+   while the template above has no rail area. The rail then lands on an
+   implicit track and the calendar row shrinks to a few pixels. Below 1024
+   the rail opens only from the Channels button, as an overlay. From 1024
+   the expanded rail docks beside the calendar and gets its own column. */
+@media (min-width: 640px) and (max-width: 1199px) and (min-height: 501px) {
+  body.c8-schedule .channel-rail:not(.is-open) {
+    display: none !important;
+    width: 0 !important;
+  }
+
+  body.c8-schedule .c8-main .app-main {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      'head'
+      'actions'
+      'filters'
+      'well' !important;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) and (min-height: 501px) {
+  body.c8-schedule .c8-main .app-main:has(.channel-rail:not(.is-open):not(.sidebar)) {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-areas:
+      'head head'
+      'actions actions'
+      'filters filters'
+      'rail well' !important;
   }
 }
