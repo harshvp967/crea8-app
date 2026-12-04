@@ -22,6 +22,7 @@ import {
   presentPublicLink,
   publicIconSrc,
   publicLinkCacheSeconds,
+  publicShareMetadata,
   publicSocialIconSrc,
 } from '@gitroom/frontend/components/link-in-bio/link.load';
 import { linkStartupKeys } from '@gitroom/frontend/components/link-in-bio/link.startup.keys';
@@ -433,5 +434,42 @@ describe('Link-in-Bio page and leads load', () => {
     expect(linkStartupKeys('/schedule')).toEqual({ page: null, posts: null, leads: null });
     expect(linkStartupKeys('/linkinbio/analytics').posts).toBeNull();
     expect(linkStartupKeys('/linkinbio/analytics').leads).toBeNull();
+  });
+});
+
+describe('Link-in-Bio share metadata', () => {
+  const shared = {
+    slug: 'ada',
+    name: 'Ada',
+    bio: 'Maker',
+    seoTitle: 'Ada builds things',
+    seoDescription: 'Links and drops',
+    isPublic: true,
+    sensitive: false,
+    design: { ogImage: 'https://cdn.example.com/ada.png' },
+  } as never;
+  const saved = process.env.SITE_STEALTH;
+  afterEach(() => {
+    if (saved === undefined) {
+      delete process.env.SITE_STEALTH;
+    } else {
+      process.env.SITE_STEALTH = saved;
+    }
+  });
+
+  it('keeps the customer preview card in stealth mode but stays out of search', () => {
+    delete process.env.SITE_STEALTH;
+    const meta = publicShareMetadata(shared) as any;
+    expect(meta.title).toBe('Ada builds things');
+    expect(meta.description).toBe('Links and drops');
+    expect(meta.openGraph.images).toEqual(['https://cdn.example.com/ada.png']);
+    expect(meta.twitter.card).toBe('summary_large_image');
+    expect(meta.robots).toEqual({ index: false, follow: false });
+  });
+
+  it('allows indexing of a public page when stealth is off', () => {
+    process.env.SITE_STEALTH = 'false';
+    const meta = publicShareMetadata(shared) as any;
+    expect(meta.robots).toEqual({ index: true, follow: true });
   });
 });
