@@ -20,6 +20,7 @@ import { StalkerCheckNow } from '@gitroom/frontend/components/stalker/stalker.ch
 import { cleanMention, sourceLabel } from '@gitroom/frontend/components/stalker/stalker.labels';
 import {
   describeFilters,
+  hasActiveFilters,
   emptyFilters,
   filtersActive,
   filtersToSearch,
@@ -454,6 +455,7 @@ export const StalkerMentions = () => {
           ) : null}
         </div>
         <div className="stk-head-actions flex flex-wrap items-center gap-[8px]">
+          {hasActiveFilters(filters) || naming ? (
           <div className="relative">
             <button
               type="button"
@@ -462,7 +464,7 @@ export const StalkerMentions = () => {
               onClick={() => setNaming((value) => !value)}
             >
               <HugeIcon name="folder" size={16} />
-              <span className="stk-save-label">Save these filters as a view</span>
+              <span className="stk-save-label">Save as view</span>
             </button>
             {naming ? (
               <>
@@ -496,6 +498,7 @@ export const StalkerMentions = () => {
               </>
             ) : null}
           </div>
+          ) : null}
           <StalkerCheckNow />
         </div>
       </div>

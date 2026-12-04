@@ -652,12 +652,8 @@ export const StalkerAlerts = () => {
               categories={categories}
               authors={authors}
             />
-            <label className={stkLabel}>
-              Send to
-              <input className={`${field} mt-[6px]`} value={email} readOnly />
-            </label>
             <p className="text-[13px] text-textItemBlur">
-              Alerts are sent to the workspace owner. Digests and alerts share a limit of {cap} emails per day, resetting at midnight in {digestTimezone}.
+              Alerts are sent to the workspace owner{email ? <> at <span className="text-newTextColor">{email}</span></> : null}. Digests and alerts share a limit of {cap} emails per day, resetting at midnight in {digestTimezone}.
             </p>
             </div>
             <div className={`${stkDialogFoot} stk-al-foot`}>

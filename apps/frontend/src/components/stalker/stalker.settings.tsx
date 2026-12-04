@@ -203,7 +203,7 @@ export const StalkerSettings = () => {
           />
         </label>
         <div className="stk-set-label">
-          <p>Colour</p>
+          <p>Color</p>
           <div className="stk-set-swatches">
             {swatches.map((swatch) => (
               <button
