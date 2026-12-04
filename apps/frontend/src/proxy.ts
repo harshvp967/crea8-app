@@ -16,6 +16,7 @@ import {
 import {
   isPublicAuthPath,
   isPublicBioPath,
+  isPublicPagePath,
   legacyRedirect,
 } from '@gitroom/helpers/paths/app.paths';
 acceptLanguage.languages(languages);
@@ -155,15 +156,9 @@ export async function proxy(request: NextRequest) {
     return topResponse;
   }
 
-  // Legal pages stay public. Logged-out visitors and review crawlers must
-  // receive the document, not a redirect to login.
-  const legalPath = nextUrl.pathname.replace(/\/+$/, '') || '/';
-  if (
-    legalPath === '/privacy' ||
-    legalPath === '/terms' ||
-    legalPath === '/data-deletion' ||
-    legalPath === '/refund-policy'
-  ) {
+  // Legal pages and pricing stay public. Logged-out visitors and review
+  // crawlers must receive the document, not a redirect to login.
+  if (isPublicPagePath(nextUrl.pathname)) {
     return topResponse;
   }
 

@@ -5,6 +5,7 @@ import {
   RESERVED_PATHS,
   bioParamDecision,
   isPublicBioPath,
+  isPublicPagePath,
   isReservedSlug,
   legacyRedirect,
 } from '@gitroom/helpers/paths/app.paths';
@@ -426,6 +427,29 @@ describe('reserved paths', () => {
       const entry = RESERVED_PATHS.find((item) => item.name === segment);
       expect(entry?.kind).not.toBe('block');
       expect(isReservedSlug(segment)).toBe(true);
+    }
+  });
+});
+
+describe('public pages', () => {
+  it('lets logged-out visitors open pricing and the legal pages', () => {
+    for (const path of ['/pricing', '/pricing/', '/privacy', '/terms', '/data-deletion', '/refund-policy']) {
+      expect(isPublicPagePath(path)).toBe(true);
+    }
+  });
+
+  it('keeps app pages behind login', () => {
+    for (const path of ['/schedule', '/account/billing', '/pricing/extra', '/linkinbio', '/']) {
+      expect(isPublicPagePath(path)).toBe(false);
+    }
+  });
+
+  it('covers every page the sitemap lists', () => {
+    const sitemap = readFileSync(join(ROOT, 'apps/frontend/src/app/sitemap.ts'), 'utf8');
+    const listed = Array.from(sitemap.matchAll(/'(\/[a-z-]+)'/g)).map((m) => m[1]);
+    expect(listed).toContain('/pricing');
+    for (const path of listed) {
+      expect(isPublicPagePath(path)).toBe(true);
     }
   });
 });

@@ -232,6 +232,21 @@ export function isPublicAuthPath(pathname: string) {
   );
 }
 
+// Pages a logged-out visitor and a review crawler must receive as a document,
+// not a redirect to login. The sitemap and robots list the same pages.
+export const PUBLIC_PAGES = [
+  '/privacy',
+  '/terms',
+  '/data-deletion',
+  '/refund-policy',
+  '/pricing',
+] as const;
+
+export function isPublicPagePath(pathname: string) {
+  const path = stripTrailingSlash(pathname).toLowerCase();
+  return (PUBLIC_PAGES as readonly string[]).includes(path);
+}
+
 // Files the proxy skips. A dotted username such as crea8.one is not one of these.
 // The same list is inlined in apps/frontend/src/proxy.ts (the matcher must be a literal).
 const STATIC_ASSET =
