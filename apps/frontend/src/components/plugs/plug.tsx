@@ -138,7 +138,7 @@ export const PlugPop: FC<{
     <FormProvider {...form}>
       <form className="plugs-form" onSubmit={form.handleSubmit(submit)}>
         <div className="relative mx-auto">
-          <div className="plugs-modal-copy">{plug.description.split('so you followers').join('so your followers')}</div>
+          <div className="plugs-modal-copy">{plug.description}</div>
           <div>
             {plug.fields.map((field) => (
               <div key={field.name}>
@@ -231,7 +231,7 @@ export const PlugItem: FC<{
           </div>
         )}
       </div>
-      <p>{plug.description.split('so you followers').join('so your followers')}</p>
+      <p>{plug.description}</p>
       {plug.fields
         .filter((field) => field.type !== 'richtext')
         .map((field) => (
@@ -242,7 +242,7 @@ export const PlugItem: FC<{
         ))}
       <div>
         <Button className="plugs-edit" secondary>
-          {!data ? t('set_plug', 'Set Plug') : t('edit_plug', 'Edit Plug')}
+          {!data ? t('set_plug', 'Set plug') : t('edit_plug', 'Edit plug')}
         </Button>
       </div>
     </div>
@@ -271,7 +271,7 @@ export const Plug = () => {
             mutate();
           },
           size: '500px',
-          title: `Auto Plug: ${p.title}`,
+          title: p.title,
           children: (
             <PlugPop
               plug={p}

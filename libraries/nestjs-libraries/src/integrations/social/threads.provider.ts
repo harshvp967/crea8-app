@@ -781,15 +781,15 @@ export class ThreadsProvider extends SocialAbstract implements SocialProvider {
     identifier: 'threads-autoPlugPost',
     title: 'Auto plug post',
     description:
-      'When a post reached a certain number of likes, add another post to it so you followers get a notification about your promotion',
+      'When a post reaches a set number of likes, reply to it with another post so your followers get notified about your promotion.',
     runEveryMilliseconds: 21600000,
     totalRuns: 3,
     fields: [
       {
         name: 'likesAmount',
         type: 'number',
-        placeholder: 'Amount of likes',
-        description: 'The amount of likes to trigger the repost',
+        placeholder: 'Number of likes',
+        description: 'Likes needed before this runs',
         validation: /^\d+$/,
       },
       {
