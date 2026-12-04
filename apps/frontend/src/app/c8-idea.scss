@@ -243,6 +243,11 @@
   resize: vertical;
 }
 
+.c8-idea-input > textarea::placeholder {
+  color: var(--c8-muted);
+  opacity: 1;
+}
+
 .c8-idea-copy {
   width: 100%;
   box-sizing: border-box;
