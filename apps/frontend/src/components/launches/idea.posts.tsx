@@ -1347,6 +1347,10 @@ const IdeaPostsPanel = ({
           <div className="c8-idea-input">
             <textarea
               aria-label={t('your_idea_or_link', 'Your idea or link')}
+              placeholder={t(
+                'idea_placeholder',
+                'Describe your idea or paste a link. One draft is written for each channel.'
+              )}
               value={idea}
               maxLength={4000}
               onChange={(event) => setIdea(event.target.value)}
