@@ -78,8 +78,8 @@ export const SelectCustomer: FC<{
     (id: string) => {
       toaster.show(
         id
-          ? t('customer_socials_selected', 'Customer socials selected')
-          : t('all_customers_selected', 'All customers selected'),
+          ? t('customer_socials_selected', 'Client channels selected')
+          : t('all_customers_selected', 'All clients selected'),
         'success'
       );
       setCustomer(id);
@@ -91,7 +91,7 @@ export const SelectCustomer: FC<{
   );
   const selectedName =
     customers.find((item) => item?.customer?.id === customer)?.customer?.name ||
-    t('all_customers', 'All customers');
+    t('all_customers', 'All clients');
   if (!customers.length) {
     return null;
   }
@@ -101,9 +101,9 @@ export const SelectCustomer: FC<{
       <div
         role="button"
         tabIndex={0}
-        aria-label={ariaLabel || t('select_customer_tooltip', 'Select Customer')}
+        aria-label={ariaLabel || t('select_customer_tooltip', 'Select client')}
         data-tooltip-id="tooltip"
-        data-tooltip-content={ariaLabel || t('select_customer_tooltip', 'Select Customer')}
+        data-tooltip-content={ariaLabel || t('select_customer_tooltip', 'Select client')}
         data-filtered={customer ? 'true' : 'false'}
         onClick={openClose}
         onKeyDown={(event) => {
@@ -134,14 +134,14 @@ export const SelectCustomer: FC<{
           className="customer-menu flex flex-col fixed pt-[12px] bg-newBgColorInner menu-shadow min-w-[250px]"
         >
           <div className="customer-menu-title text-[14px] font-[600] px-[12px] mb-[5px]">
-            {t('customers', 'Customers')}
+            {t('customers', 'Clients')}
           </div>
           <div
             onClick={() => choose('')}
             aria-selected={!customer}
             className="customer-option p-[12px] hover:bg-newBgColor text-[14px] font-[500] h-[32px] flex items-center"
           >
-            <span>{t('all_customers', 'All customers')}</span>
+            <span>{t('all_customers', 'All clients')}</span>
             <span className="customer-option-check" aria-hidden="true">
               <HugeIcon name="check" size={16} />
             </span>

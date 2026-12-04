@@ -665,11 +665,26 @@ const IdeaPostsPanel = ({
     };
   }, [fetch]);
 
-  const connectedCount = useMemo(() => {
-    return integrationsForCustomer(catalog, customer).filter(
-      (row) => !row.disabled && !row.inBetweenSteps
-    ).length;
+  // Drafts go only to channels that finished connecting. Billing, Agent and
+  // Calendar count every enabled channel, so name both when they differ.
+  const { connectedCount, enabledCount } = useMemo(() => {
+    const enabled = integrationsForCustomer(catalog, customer).filter(
+      (row) => !row.disabled
+    );
+    return {
+      enabledCount: enabled.length,
+      connectedCount: enabled.filter((row) => !row.inBetweenSteps).length,
+    };
   }, [catalog, customer]);
+  const channelsLine =
+    connectedCount < enabledCount
+      ? t('channels_ready_of', '{{count}} of {{total}} channels ready', {
+          count: connectedCount,
+          total: enabledCount,
+        })
+      : t('channels_connected', '{{count}} channels connected', {
+          count: connectedCount,
+        });
 
   useEffect(() => {
     persistLive.current = false;
@@ -1399,14 +1414,8 @@ const IdeaPostsPanel = ({
           {channelCountLabel(channelsLoaded, connectedCount) !== null ? (
             <p>
               {voice
-                ? t(
-                    'uses_brand_voice',
-                    'Uses your brand voice · {{count}} channels connected',
-                    { count: connectedCount }
-                  )
-                : t('channels_connected', '{{count}} channels connected', {
-                    count: connectedCount,
-                  })}
+                ? `${t('uses_your_brand_voice', 'Uses your brand voice')} · ${channelsLine}`
+                : channelsLine}
             </p>
           ) : null}
           <Button

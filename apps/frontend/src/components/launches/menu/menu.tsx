@@ -387,7 +387,7 @@ export const Menu: FC<{
       (integration) => integration.id === id
     );
     modal.openModal({
-      title: t('additional_settings', 'Additional Settings'),
+      title: t('additional_settings', 'Additional settings'),
       children: (
         <SettingsModal
           // @ts-ignore
@@ -409,7 +409,7 @@ export const Menu: FC<{
       classNames: {
         modal: 'md',
       },
-      title: t('rename_customer', 'Rename customer'),
+      title: t('move_to_client', 'Move to client'),
       withCloseButton: false,
       closeOnEscape: true,
       closeOnClickOutside: true,
@@ -419,7 +419,7 @@ export const Menu: FC<{
           integration={findIntegration}
           onClose={() => {
             mutate();
-            toast.show(t('customer_updated', 'Customer Updated'), 'success');
+            toast.show(t('customer_updated', 'Client updated'), 'success');
           }}
         />
       ),
@@ -493,7 +493,7 @@ export const Menu: FC<{
             <div>
               <HugeIcon name="copy" size={18} />
             </div>
-            <div className="text-[14px]">{t('copy_id', 'Copy Channel ID')}</div>
+            <div className="text-[14px]">{t('copy_id', 'Copy channel ID')}</div>
           </div>
           {canDisable &&
             findIntegration?.refreshNeeded &&
@@ -519,7 +519,7 @@ export const Menu: FC<{
                 <HugeIcon name="refresh" size={18} />
               </div>
               <div className="text-[14px]">
-                {t('update_credentials', 'Update Credentials')}
+                {t('update_credentials', 'Update credentials')}
               </div>
             </div>
           )}
@@ -532,7 +532,7 @@ export const Menu: FC<{
                 <HugeIcon name="settings" size={18} />
               </div>
               <div className="text-[14px]">
-                {t('additional_settings', 'Additional Settings')}
+                {t('additional_settings', 'Additional settings')}
               </div>
             </div>
           )}
@@ -545,7 +545,7 @@ export const Menu: FC<{
                 <HugeIcon name="image" size={18} />
               </div>
               <div className="text-[14px]">
-                {t('change_bot', 'Change Bot')}{' '}
+                {t('change_bot', 'Change bot')}{' '}
                 {[
                   canChangeProfilePicture && t('picture', 'Picture'),
                   canChangeNickName && t('label_nickname', 'Nickname'),
@@ -563,7 +563,7 @@ export const Menu: FC<{
               <HugeIcon name="user-add" size={18} />
             </div>
             <div className="text-[14px]">
-              {t('rename_customer', 'Rename customer')}
+              {t('move_to_client', 'Move to client')}
             </div>
           </div>
           <div
@@ -574,7 +574,7 @@ export const Menu: FC<{
               <HugeIcon name="clock" size={18} />
             </div>
             <div className="text-[14px]">
-              {t('edit_time_slots', 'Edit Time Slots')}
+              {t('edit_time_slots', 'Edit time slots')}
             </div>
           </div>
           {canEnable && (
@@ -586,7 +586,7 @@ export const Menu: FC<{
                 <HugeIcon name="check-badge" size={16} />
               </div>
               <div className="text-[14px]">
-                {t('enable_channel', 'Enable Channel')}
+                {t('enable_channel', 'Enable channel')}
               </div>
             </div>
           )}
@@ -600,7 +600,7 @@ export const Menu: FC<{
                 <HugeIcon name="unavailable" size={16} />
               </div>
               <div className="text-[14px]">
-                {t('disable_channel', 'Disable Channel')}
+                {t('disable_channel', 'Disable channel')}
               </div>
             </div>
           )}
