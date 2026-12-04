@@ -197,6 +197,13 @@
     margin: 0 !important;
   }
 
+  /* Add block is a two-column grid of labelled tiles. At 280px the right
+     column was clipped ("Featur post", "Heade"). */
+  body:has(.link-screen) .lib-modal.lib-anchored:has(.lib-add-grid) .lib-dialog {
+    width: min(420px, calc(100vw - 24px)) !important;
+    max-width: min(420px, calc(100vw - 24px)) !important;
+  }
+
   /* Block action menu sizes to its labels, then shifts back inside the viewport. */
   body:has(.link-screen) .lib-modal.lib-anchored:has(.lib-block-sheet) .lib-dialog {
     right: max(12px, var(--lib-pop-right)) !important;
