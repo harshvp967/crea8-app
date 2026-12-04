@@ -1578,12 +1578,12 @@ const CalendarItem: FC<{
         ) : post.releaseId === 'missing' && missingRelease ? (
           <div className="cal-post-action" onClick={runMenuAction(missingRelease)}>
             <Statistics />
-            <span>{t('post_statistics', 'Post Statistics')}</span>
+            <span>{t('post_statistics', 'Post statistics')}</span>
           </div>
         ) : post.releaseId !== 'missing' ? (
           <div className="cal-post-action" onClick={runMenuAction(statistics)}>
             <Statistics />
-            <span>{t('post_statistics', 'Post Statistics')}</span>
+            <span>{t('post_statistics', 'Post statistics')}</span>
           </div>
         ) : (
           <></>
@@ -1770,7 +1770,7 @@ export const Statistics = () => {
     <span
       className="inline-flex"
       data-tooltip-id="tooltip"
-      data-tooltip-content={t('post_statistics', 'Post Statistics')}
+      data-tooltip-content={t('post_statistics', 'Post statistics')}
     >
       <HugeIcon name="analytics-bars" size={16} />
     </span>

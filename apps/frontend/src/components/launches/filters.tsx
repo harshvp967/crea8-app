@@ -489,7 +489,7 @@ export const Filters = () => {
       <div className="cal-customer">
       <SelectCustomer
         customer={calendar.customer || ''}
-        ariaLabel={t('customers', 'Customers')}
+        ariaLabel={t('customers', 'Clients')}
         onChange={(customer: string) => setCustomer(customer)}
         integrations={calendar.allIntegrations}
       />

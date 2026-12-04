@@ -51,7 +51,7 @@ export const CustomerModal: FC<{
     <div className="relative w-full">
       <div className="mb-[80px] flex flex-col gap-[6px]">
         <label htmlFor="customer-name" className="text-[14px] text-white">
-          {t('select_customer_label', 'Select Customer')}
+          {t('select_customer_label', 'Client')}
         </label>
         <input
           id="customer-name"
@@ -73,7 +73,7 @@ export const CustomerModal: FC<{
         <Button onClick={() => saveCustomer()}>{t('save', 'Save')}</Button>
         {!!integration?.customer?.name && (
           <Button className="bg-red-700" onClick={removeFromCustomer}>
-            {t('remove_from_customer', 'Remove from customer')}
+            {t('remove_from_customer', 'Remove from client')}
           </Button>
         )}
       </div>

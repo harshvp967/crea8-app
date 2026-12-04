@@ -139,6 +139,11 @@ export const InformationComponent: FC<{
     return validLimit ?? limits[0];
   }, [isGlobal, selectedIntegrations, chars, isInternal, countFor]);
 
+  // Nothing typed yet is not an error. The badge stays neutral until the
+  // text goes over a limit; the popover still says a post needs content.
+  const isEmpty = !isPicture && !totalChars;
+  const looksValid = isValid || isEmpty;
+
   const showDetails =
     (isGlobal && selectedIntegrations.length > 0) ||
     !isValid ||
@@ -148,7 +153,7 @@ export const InformationComponent: FC<{
         <div
           className={clsx(
             'po-char-pop p-[12px] flex-col',
-            isValid ? 'is-ok' : 'is-bad'
+            looksValid ? 'is-ok' : 'is-bad'
           )}
         >
           {!isPicture && !totalChars && (
@@ -237,18 +242,18 @@ export const InformationComponent: FC<{
     <div
       className={clsx(
         'po-char-trigger group rounded-[6px] gap-[4px] h-[30px] px-[6px] flex justify-center items-center relative',
-        isValid ? 'border border-newColColor' : 'bg-[#FF3F3F]'
+        looksValid ? 'border border-newColColor' : 'bg-[#FF3F3F]'
       )}
     >
-      {isValid ? <Valid /> : <Invalid />}
+      {isValid ? <Valid /> : looksValid ? null : <Invalid />}
 
       {!isGlobal && (
-        <div className={clsx("text-[10px] font-[600] flex justify-center items-center", !isValid && 'text-white')}>
+        <div className={clsx("text-[10px] font-[600] flex justify-center items-center", !looksValid && 'text-white')}>
           {currentChars}/{totalAllowedChars}
         </div>
       )}
       {isGlobal && globalDisplayLimit !== null && (
-        <div className={clsx("text-[10px] font-[600] flex justify-center items-center", !isValid && 'text-white')}>
+        <div className={clsx("text-[10px] font-[600] flex justify-center items-center", !looksValid && 'text-white')}>
           {globalDisplayLimit.count}/{globalDisplayLimit.limit}
         </div>
       )}
@@ -256,7 +261,7 @@ export const InformationComponent: FC<{
         <HugeIcon
           name="chevron-down"
           size={16}
-          className={clsx('group-hover:rotate-180', !isValid && 'text-white')}
+          className={clsx('group-hover:rotate-180', !looksValid && 'text-white')}
         />
       )}
     </div>
