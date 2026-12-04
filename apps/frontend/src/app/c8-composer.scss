@@ -924,8 +924,10 @@
   display: none;
 }
 
+/* Destructive: keep a clear gap from the save buttons. */
 .c8-composer .c8-delete {
   min-height: 44px;
+  margin-inline-end: 12px;
   padding: 0 12px;
   border: 1.5px solid var(--c8-danger);
   border-radius: 999px;
