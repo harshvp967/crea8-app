@@ -130,7 +130,7 @@ export const C8Sidebar = ({
   const user = useUser();
   const hrefFor = (path: string) => partnerHref(user?.partnerPlan, path);
   const { current } = useWorkspaceSwitch();
-  const workspaceLine = current?.name ? `Workspace - ${current.name}` : '';
+  const workspaceLine = current?.name ? `Current workspace: ${current.name}` : '';
   const openComposer = useOpenComposer();
   const { stalkerEnabled, isGeneral, billingEnabled } = useVariables();
   const billingOn = !!isGeneral && !!(billingEnabled || user?.billingEnabled);
@@ -168,6 +168,8 @@ export const C8Sidebar = ({
       tile: 'is-link',
     },
   ];
+  // Account is global. Its Settings row stays lit, but no product tile is.
+  const onAccount = pathname === '/account' || pathname.startsWith('/account/');
   const activeApp = pathname.startsWith('/stalker')
     ? 'stalker'
     : pathname === '/linkinbio' || pathname.startsWith('/linkinbio/') || pathname === '/link' || pathname.startsWith('/link/')
@@ -250,7 +252,7 @@ export const C8Sidebar = ({
             app.id,
             billingOn
           );
-          const className = clsx('c8-side-app', app.id === activeApp && 'is-active');
+          const className = clsx('c8-side-app', app.id === activeApp && !onAccount && 'is-active');
           const inner = (
             <>
               <span className={clsx('c8-side-tile', app.tile)}>
@@ -270,7 +272,7 @@ export const C8Sidebar = ({
                 key={app.id}
                 type="button"
                 className={className}
-                aria-current={app.id === activeApp ? 'page' : undefined}
+                aria-current={app.id === activeApp && !onAccount ? 'page' : undefined}
                 aria-label={app.label}
                 {...tipProps(app.label)}
                 onClick={() => {
@@ -288,7 +290,7 @@ export const C8Sidebar = ({
               key={app.id}
               href={hrefFor(app.href)}
               className={className}
-              aria-current={app.id === activeApp ? 'page' : undefined}
+              aria-current={app.id === activeApp && !onAccount ? 'page' : undefined}
               aria-label={app.label}
               {...tipProps(app.label)}
             >

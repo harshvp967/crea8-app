@@ -76,7 +76,7 @@ const NewWorkspaceForm = () => {
 
 const orgRole = (role?: 'SUPERADMIN' | 'ADMIN' | 'USER') =>
   role === 'SUPERADMIN'
-    ? 'Super-Admin'
+    ? 'Super admin'
     : role === 'ADMIN'
     ? 'Admin'
     : role === 'USER'
@@ -221,7 +221,7 @@ export const OrganizationSelector: FC<{
                         {' '}
                         (
                         {org?.users?.[0]?.role === 'SUPERADMIN'
-                          ? 'Super-Admin'
+                          ? 'Super admin'
                           : org?.users?.[0]?.role === 'ADMIN'
                           ? 'Admin'
                           : 'User'}
@@ -268,7 +268,7 @@ export const OrganizationSelector: FC<{
                         {!!org?.users?.[0]?.role && (
                           <span className="org-sheet-role">
                             {org?.users?.[0]?.role === 'SUPERADMIN'
-                              ? 'Super-Admin'
+                              ? 'Super admin'
                               : org?.users?.[0]?.role === 'ADMIN'
                               ? 'Admin'
                               : 'User'}
@@ -356,7 +356,7 @@ export const WorkspaceSwitchList = ({
     useWorkspaceSwitch();
   if (isLoading) return <Skeleton className="h-[16px] w-[180px] max-w-full rounded-full" />;
   if (orgs.length === 0) return null;
-  const line = current?.name ? `Workspace - ${current.name}` : '';
+  const line = current?.name ? `Current workspace: ${current.name}` : '';
   return (
     <div className="c8-account-workspaces" role="group" aria-label="Workspaces">
       {line ? (

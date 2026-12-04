@@ -570,22 +570,24 @@ export function resolveOauthClientBrand(name?: string | null): string | null {
 type BrandTone = { tile: string; mark?: string; bare?: string };
 
 // Tile colours stay fixed so dark mode and the c8 accent cannot recolor a mark.
+// Without a tile, a black mark takes the text colour (bare) so it stays
+// visible on the dark theme.
 const TONES: Record<string, BrandTone> = {
   Claude: { tile: '#F6F1E7' },
   'Claude Code': { tile: '#F6F1E7' },
-  ChatGPT: { tile: '#000000', mark: '#FFFFFF', bare: '#000000' },
-  'Grok Bot': { tile: '#FFFFFF', mark: '#000000' },
-  Codex: { tile: '#FFFFFF', mark: '#000000' },
-  Cursor: { tile: '#F7F7F4', mark: '#000000' },
+  ChatGPT: { tile: '#000000', mark: '#FFFFFF', bare: 'currentColor' },
+  'Grok Bot': { tile: '#FFFFFF', mark: '#000000', bare: 'currentColor' },
+  Codex: { tile: '#FFFFFF', mark: '#000000', bare: 'currentColor' },
+  Cursor: { tile: '#F7F7F4', mark: '#000000', bare: 'currentColor' },
   'VS Code / Copilot': { tile: '#FFFFFF' },
-  Windsurf: { tile: '#FFFFFF', mark: '#0B0B0C' },
+  Windsurf: { tile: '#FFFFFF', mark: '#0B0B0C', bare: 'currentColor' },
   'Gemini CLI': { tile: '#FFFFFF' },
   Gemini: { tile: '#FFFFFF' },
   Perplexity: { tile: '#FFFFFF', mark: '#20808D' },
-  Warp: { tile: '#FFFFFF', mark: '#000000' },
-  Amp: { tile: '#FFFFFF', mark: '#000000' },
+  Warp: { tile: '#FFFFFF', mark: '#000000', bare: 'currentColor' },
+  Amp: { tile: '#FFFFFF', mark: '#000000', bare: 'currentColor' },
   NanoClaw: { tile: '#FFFFFF' },
-  Hermes: { tile: '#FFFFFF', mark: '#1C1C1C' },
+  Hermes: { tile: '#FFFFFF', mark: '#1C1C1C', bare: 'currentColor' },
   OpenClaw: { tile: '#FFFFFF' },
 };
 

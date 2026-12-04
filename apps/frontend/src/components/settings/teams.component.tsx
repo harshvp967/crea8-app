@@ -278,7 +278,7 @@ export const TeamsComponent = () => {
     <div className="settings-section">
       <div className="settings-head">
         <div>
-          <h2>{t('team_members', 'Team Members')}</h2>
+          <h2>{t('team_members', 'Team members')}</h2>
         </div>
         <Button onClick={addMember}>
           + {t('add_another_member', 'Add another member')}
@@ -314,7 +314,7 @@ export const TeamsComponent = () => {
                     onChange={changeRole(p)}
                   >
                     {p.role === 'SUPERADMIN' ? (
-                      <option value="SUPERADMIN">{t('super_admin', 'Super Admin')}</option>
+                      <option value="SUPERADMIN">{t('super_admin', 'Super admin')}</option>
                     ) : null}
                     <option value="USER">{t('user', 'User')}</option>
                     <option value="ADMIN">{t('admin', 'Admin')}</option>
@@ -341,7 +341,7 @@ export const TeamsComponent = () => {
                   {invite.role === 'ADMIN'
                     ? t('admin', 'Admin')
                     : invite.role === 'SUPERADMIN'
-                    ? t('super_admin', 'Super Admin')
+                    ? t('super_admin', 'Super admin')
                     : t('user', 'User')}
                 </span>
                 <div className="settings-invite-actions">

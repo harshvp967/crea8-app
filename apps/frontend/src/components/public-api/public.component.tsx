@@ -468,7 +468,7 @@ const PublicApiContent = () => {
         )}{' '}
         {t(
           'api_auth_note_oauth',
-          'For other crea8.one users, create an OAuth app under Apps. You get a pos_ token for the API and MCP.'
+          'To act for other crea8.one users, create an OAuth app under Apps. Each user who approves it gives you an access token for the API and MCP.'
         )}
       </div>
       <div className="settings-card">
@@ -575,7 +575,6 @@ export const PublicComponent = () => {
         <div>
           <h2>
             {t('developers', 'Developers')}
-            {currentOrg?.name ? ` - ${currentOrg.name}` : ''}
           </h2>
           <p>
             {t(

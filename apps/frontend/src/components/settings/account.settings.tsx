@@ -617,6 +617,8 @@ export const AccountSettings = ({
           {shown === 'account' && (
             <div className="account-stack">
               <AccountProfile />
+              <AccountAppearance />
+              <AccountDate />
               <AccountSecurity />
               <AccountDelete />
             </div>
@@ -624,8 +626,6 @@ export const AccountSettings = ({
           {shown === 'workspace' && (
             <div className="account-stack">
               <AccountWorkspace />
-              <AccountAppearance />
-              <AccountDate />
             </div>
           )}
           {shown === 'billing' && <AccountBilling />}

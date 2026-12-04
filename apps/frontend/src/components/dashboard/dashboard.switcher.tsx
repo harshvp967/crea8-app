@@ -73,12 +73,18 @@ export const DashboardSwitcher = () => {
     return null;
   }
 
-  const active = pathname.startsWith('/stalker')
+  // Account belongs to every product, so no product is marked active there.
+  const onAccount = pathname === '/account' || pathname.startsWith('/account/');
+  const active = onAccount
+    ? ''
+    : pathname.startsWith('/stalker')
     ? 'stalker'
     : pathname === '/linkinbio' || pathname.startsWith('/linkinbio/') || pathname === '/link' || pathname.startsWith('/link/')
     ? 'link'
     : 'schedule';
-  const current = items.find((item) => item.id === active) || items[0];
+  const current = onAccount
+    ? { icon: 'settings' as HugeIconName, tile: 'is-account', label: 'Account' }
+    : items.find((item) => item.id === active) || items[0];
 
   return (
     <>
